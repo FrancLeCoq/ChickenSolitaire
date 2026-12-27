@@ -1088,8 +1088,10 @@ function doMove(dest){
   const src=sel;
   pushHistory();
   removeSel();
+  // Points only for moves that cannot be repeated: foundation +10 (given back in full if the
+  // card returns to the table), waste -> table +3, card turned up +5. Table <-> table earns nothing.
   if(dest.type==='found'){ G.found[dest.suit].push(cards[0]); G.score+=10; }
-  else if(dest.type==='tab'){ cards.forEach(c=>G.tab[dest.col].push(c)); if(src.type==='found')G.score=Math.max(0,G.score-5); else G.score+=3; }
+  else if(dest.type==='tab'){ cards.forEach(c=>G.tab[dest.col].push(c)); if(src.type==='found')G.score-=10; else if(src.type==='waste')G.score+=3; }
   if(src.type==='tab'){ const col=G.tab[src.col]; if(col.length){ const top=col[col.length-1]; if(!top.up){ top.up=true; G.score+=5; } } }
   G.moves++; startTimer(); sel=null;
   if(checkWin())return;
